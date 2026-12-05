@@ -1,0 +1,19 @@
+﻿反向对照：改坏一处文案，看断言是否变红
+校验器: E:\AI接单\Clawhunt\delivery\work\2691\repo\tools\validate_sop.py
+命令: python tools/run_negative_controls.py
+
+序号    对照含义                            期望      实测（AC1/AC2/AC3）           退出码  判定
+------------------------------------------------------------------------------------------------------------
+N1      FAQ 减到 19 条                      exit=1    AC1=FAIL AC2=PASS AC3=PASS    exit=1  OK
+     AC1 红在: 问题条数 19 < 20
+N2      价格答复塞入「38 元/㎡」            exit=1    AC1=PASS AC2=FAIL AC3=PASS    exit=1  OK
+     AC2 红在: Q01 答复 命中 ARABIC_AMOUNT: '38 元'（阿拉伯数字后跟货币单位）
+N3      价格口径塞入裸数字 8000             exit=1    AC1=PASS AC2=FAIL AC3=PASS    exit=1  OK
+     AC2 红在: Q01 口径 出现阿拉伯数字 '8000'
+N4      某条要点写到 101 码点               exit=1    AC1=PASS AC2=PASS AC3=FAIL    exit=1  OK
+     AC3 红在: 点位 01 要点1 长 101 码点 > 100
+N5      某点位只剩 2 条要点                 exit=1    AC1=PASS AC2=PASS AC3=FAIL    exit=1  OK
+     AC3 红在: 点位 06 要点数 2 不在 3..5 区间
+B1      边界：某条要点恰好 100 码点         exit=0    AC1=PASS AC2=PASS AC3=PASS    exit=0  OK
+------------------------------------------------------------------------------------------------------------
+对照结论: 全部按预期（五条变红、一条边界保持全绿）

@@ -1,0 +1,19 @@
+AC | 状态项 | 期望值 | 实测值 | 证据文件
+AC1 | 常见问题条数 | >= 20 | 24 | docs/checks/validate-report.json
+AC1 | 八类必需话题覆盖 | 8/8 | 8/8（价格构成 Q01、租期 Q01/Q03/Q04、押金 Q03/Q22、注册地址 Q06、会议室 Q07/Q14、停车 Q08、门禁 Q09/Q13/Q21、发票 Q10） | docs/checks/validate-report.json
+AC1 | 问题重复条数 | 0 | 0 | docs/checks/validate-report.json
+AC1 | 归类合法 / 答复非空 / 口径非空 | 全部通过 | 24/24 通过（价格 9、商务 2、空间 2、服务 8、合规 3） | docs/checks/validate-report.json
+AC1 | 边界：恰好 20 条 | 通过 | 通过（test_ac1_exactly_twenty_passes） | docs/checks/pytest.log
+AC1 | 边界：19 条 | 拒绝 | 拒绝，退出码 1，问题条数 19 < 20（N1） | docs/checks/negative-controls.log
+AC2 | 价格类问题条数 | >= 3（防空跑） | 9 | docs/checks/validate-report.json
+AC2 | 价格类答复命中金额正则 | 0 | 0 | docs/checks/validate-report.json
+AC2 | 全量语料句数 / 阿拉伯数字命中 | 91 / 0 | 91 / 0 | docs/checks/validate-report.json
+AC2 | 反向：价格答复塞「38 元/㎡」 | 失败 | 失败，命中 ARABIC_AMOUNT: 38 元（N2） | docs/checks/negative-controls.log
+AC2 | 反向：价格口径塞裸数字 8000 | 失败 | 失败，命中阿拉伯数字 8000（N3） | docs/checks/negative-controls.log
+AC3 | 点位数 | >= 1 | 6 | docs/checks/validate-report.json
+AC3 | 每点位要点数 | 3..5 | 全部为 5 | docs/checks/validate-report.json
+AC3 | 单条要点最长码点 | <= 100 | 78（点位 02 第一条） | docs/checks/validate-report.json
+AC3 | 边界：恰好 100 码点 | 通过 | 通过，退出码 0（B1、test_ac3_100_codepoints_passes） | docs/checks/negative-controls.log
+AC3 | 边界：101 码点 | 拒绝 | 拒绝，退出码 1，长 101 码点 > 100（N4、test_ac3_101_codepoints_fails） | docs/checks/negative-controls.log
+AC3 | 反向：某点位只剩 2 条 | 拒绝 | 拒绝，要点数 2 不在 3..5 区间（N5） | docs/checks/negative-controls.log
+TOTAL | 三条判据 | 全部 PASS | 3/3 PASS，退出码 0 | docs/checks/validate-run.log
